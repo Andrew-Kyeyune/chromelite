@@ -2,10 +2,12 @@
   "name": "chromelite-website",
   "version": "1.0.0",
   "private": true,
-  "description": "Chromelite Technologies Limited — corporate website (Next.js, SEO-optimised, static export)",
+  "description": "Chromelite Technologies Limited \u2014 corporate website (Next.js, SEO-optimised, static export)",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "tinacms dev -c \"next dev\"",
+    "dev:site": "next dev",
+    "build": "node scripts/build.mjs",
+    "build:site": "next build",
     "start": "npx serve out"
   },
   "dependencies": {

@@ -69,7 +69,7 @@ export const HOME_FAQS: Faq[] = home.faqs;
 export const VALUES = about.values;
 export const JOURNEY = about.journey;
 export const COMPLIANCE = about.compliance;
-export const DIRECTOR = about.director;
+export const DIRECTOR = { ...about.director, bio: about.director.bio.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean) };
 
 function readPosts(): Post[] {
   const dir = path.join(CONTENT, "posts");

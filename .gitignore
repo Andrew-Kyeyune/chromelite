@@ -3,3 +3,7 @@ node_modules/
 out/
 *.log
 .DS_Store
+public/admin/
+tina/__generated__/
+.env
+.env.local

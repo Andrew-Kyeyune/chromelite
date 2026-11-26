@@ -76,10 +76,6 @@
   "director": {
     "name": "Andrew Kyeyune",
     "role": "Director",
-    "bio": [
-      "Andrew brings over nine years of industry experience in digital, creative and technology roles, including Blu Flamingo Ltd and Neo Evolution Ltd, where he worked on projects for leading Ugandan brands in banking, beverages and telecommunications.",
-      "He holds a BSc in Applied Information Technology from ISBAT University and is completing an MSc in Information Technology. He is a Course Facilitator in the Faculty of Information and Communication Technology at ISBAT University, teaching software engineering, cloud computing, big data analytics and business intelligence, and is a member of the ICT Association of Uganda (ICTAU).",
-      "This combination of industry practice and academic depth shapes how Chromelite works: solutions grounded in sound engineering and data principles, yet practical, affordable and easy to use every day."
-    ]
+    "bio": "Andrew brings over nine years of industry experience in digital, creative and technology roles, including Blu Flamingo Ltd and Neo Evolution Ltd, where he worked on projects for leading Ugandan brands in banking, beverages and telecommunications.\n\nHe holds a BSc in Applied Information Technology from ISBAT University and is completing an MSc in Information Technology. He is a Course Facilitator in the Faculty of Information and Communication Technology at ISBAT University, teaching software engineering, cloud computing, big data analytics and business intelligence, and is a member of the ICT Association of Uganda (ICTAU).\n\nThis combination of industry practice and academic depth shapes how Chromelite works: solutions grounded in sound engineering and data principles, yet practical, affordable and easy to use every day."
   }
 }
