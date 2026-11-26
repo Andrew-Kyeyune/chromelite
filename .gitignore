@@ -7,3 +7,4 @@ public/admin/
 tina/__generated__/
 .env
 .env.local
+tsconfig.tsbuildinfo
