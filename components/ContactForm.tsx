@@ -1,11 +1,10 @@
 "use client";
 import { useState } from "react";
 import { SITE } from "@/lib/site";
-import { SERVICES } from "@/lib/data";
 
 // Works on any static host with no server: the enquiry opens in the visitor's email app or WhatsApp.
 // To receive submissions directly, connect a form service (e.g. Formspree) — see README.md.
-export default function ContactForm() {
+export default function ContactForm({ services }: { services: string[] }) {
   const [f, setF] = useState({ name: "", org: "", phone: "", email: "", service: "", message: "" });
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
   const body = `Name: ${f.name}\nOrganisation: ${f.org}\nPhone: ${f.phone}\nEmail: ${f.email}\nService: ${f.service}\n\n${f.message}`;
@@ -36,7 +35,7 @@ export default function ContactForm() {
       <label>Service of interest
         <select value={f.service} onChange={set("service")}>
           <option value="">Select a service</option>
-          {SERVICES.map((s) => <option key={s.slug} value={s.name}>{s.name}</option>)}
+          {services.map((name) => <option key={name} value={name}>{name}</option>)}
           <option value="Integrated programme">Integrated programme (several services)</option>
         </select>
       </label>

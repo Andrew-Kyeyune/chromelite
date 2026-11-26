@@ -1,3 +1,4 @@
+import { PAGE_IMAGES } from "@/lib/data";
 import { VALUES, JOURNEY, COMPLIANCE } from "@/lib/data";
 import { SITE } from "@/lib/site";
 import { pageMeta, breadcrumbSchema } from "@/lib/seo";
@@ -16,7 +17,7 @@ export default function AboutPage() {
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About", path: "/about/" }])} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "AboutPage", url: `${SITE.url}/about/`, name: "About Chromelite Technologies", about: { "@id": `${SITE.url}/#organization` } }} />
       <PageHero
-        image="office_exterior"
+        image={PAGE_IMAGES.aboutHero}
         crumbs={[{ href: "/", label: "Home" }, { label: "About" }]}
         eyebrow="About us"
         title={<>Built in Uganda. <span className="accent">Engineered for growth.</span></>}
@@ -34,7 +35,7 @@ export default function AboutPage() {
               <p>We understand how business is done in East Africa: the centrality of mobile money, the demands of URA&apos;s EFRIS e-invoicing, the discipline of public procurement, and the realities of serving customers in Kampala and upcountry alike.</p>
             </div>
           </div>
-          <figure className="figure" style={{ aspectRatio: "4/5" }}><Img name="workshop" alt="Fabrication in the Chromelite workshop" /></figure>
+          <figure className="figure" style={{ aspectRatio: "4/5" }}><Img name={PAGE_IMAGES.aboutWorkshop} alt="Fabrication in the Chromelite workshop" /></figure>
         </div>
       </section>
 
@@ -87,7 +88,7 @@ export default function AboutPage() {
 
       <section className="section" aria-labelledby="lead-h">
         <div className="container split">
-          <figure className="figure" style={{ aspectRatio: "4/5" }}><Img name="portrait" alt="Andrew Kyeyune, Director of Chromelite Technologies" /></figure>
+          <figure className="figure" style={{ aspectRatio: "4/5" }}><Img name={PAGE_IMAGES.aboutDirector} alt="Andrew Kyeyune, Director of Chromelite Technologies" /></figure>
           <div>
             <p className="eyebrow">Leadership</p>
             <h2 id="lead-h">Andrew Kyeyune, <span className="accent">Director</span></h2>

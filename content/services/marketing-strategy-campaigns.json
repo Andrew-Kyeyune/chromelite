@@ -1,0 +1,107 @@
+{
+  "name": "Marketing Strategy & Campaigns",
+  "short": "Marketing strategy, social media, paid digital ads, local SEO, WhatsApp marketing, activations, outdoor and campaign analytics.",
+  "icon": "mkt",
+  "image": "/images/activation.svg",
+  "seoTitle": "Digital Marketing & Brand Activations Uganda",
+  "metaDescription": "Marketing strategy, social media, Meta, Google and TikTok ads, local SEO, WhatsApp marketing, brand activations and billboards across Uganda.",
+  "keywords": [
+    "digital marketing agency Uganda",
+    "social media management Kampala",
+    "brand activations Uganda",
+    "billboard advertising Kampala",
+    "local SEO Uganda",
+    "WhatsApp Business marketing",
+    "Google Ads Uganda"
+  ],
+  "lead": "We connect brands with customers on WhatsApp, TikTok, Facebook, X and LinkedIn, and on the street, in markets and on billboards upcountry.",
+  "intro": "Digital and physical channels are planned together, produced by one team and measured on one dashboard, so every shilling of marketing spend can be traced to reach, enquiries and sales. We plan around business goals, not vanity metrics, with agreed targets and tracking from day one.",
+  "offerings": [
+    {
+      "title": "Strategy & brand audits",
+      "text": "Market research, competitor analysis, customer insight, positioning and annual marketing plans with clear budgets and targets.",
+      "image": "/images/strategy.svg"
+    },
+    {
+      "title": "Social media management",
+      "text": "Monthly content calendars, design, copywriting, posting, community management and performance reports on the platforms your customers use.",
+      "image": "/images/social_phone.svg"
+    },
+    {
+      "title": "Paid digital advertising",
+      "text": "Meta, Google, TikTok and LinkedIn campaigns with precise targeting, conversion tracking and weekly optimisation.",
+      "image": "/images/dashboard_mobile.svg"
+    },
+    {
+      "title": "Local SEO & Google Business",
+      "text": "Optimised Google Business Profiles and local search, so customers in Kampala, Entebbe, Mbarara, Gulu and beyond find you on Google Maps.",
+      "image": "/images/map_pins.svg"
+    },
+    {
+      "title": "WhatsApp Business marketing",
+      "text": "Catalogues, broadcast lists, quick replies and chatbots that turn Uganda's favourite messaging app into a sales channel.",
+      "image": "/images/whatsapp.svg"
+    },
+    {
+      "title": "Activations & events",
+      "text": "Roadshows, school tours, market storms, product sampling and exhibition stands with trained brand ambassadors.",
+      "image": "/images/activation.svg"
+    },
+    {
+      "title": "Outdoor campaigns",
+      "text": "Billboards, street pole banners, vehicle and wall branding in trading centres, designed, fabricated and installed by Chromelite.",
+      "image": "/images/billboard.svg"
+    },
+    {
+      "title": "Campaign analytics",
+      "text": "Dashboards linking marketing spend to reach, leads, sales and footfall, so you know what works and what to stop.",
+      "image": "/images/dashboard.svg"
+    }
+  ],
+  "feature": {
+    "title": "One campaign. Every channel. One dashboard.",
+    "text": "Because strategy, creative, media, fabrication and analytics sit in one team, campaigns launch faster and stay consistent. Billboards, posts and activation materials share one look, and results from every channel flow into a single report.",
+    "bullets": [
+      "Strategy and creative concept developed together",
+      "Social media and paid ads drive online reach",
+      "Billboards, vehicle and wall branding fabricated in-house",
+      "Activation teams engage customers face to face",
+      "A live dashboard tracks reach, leads and sales"
+    ],
+    "sideTitle": "Channels we combine",
+    "side": [
+      "Digital: WhatsApp, Facebook, Instagram, TikTok, X, LinkedIn, Google",
+      "Physical: billboards, walls, vehicles, roadshows",
+      "Media: radio, TV and press"
+    ],
+    "image": "/images/billboard.svg"
+  },
+  "serve": [
+    "FMCG",
+    "Telecoms",
+    "Banks",
+    "Real estate",
+    "Universities",
+    "Public agencies"
+  ],
+  "gains": [
+    "Campaigns that reach city and upcountry",
+    "Clear return on every shilling spent",
+    "One team from idea to results"
+  ],
+  "faqs": [
+    {
+      "q": "Do you manage social media accounts?",
+      "a": "Yes. We plan monthly content calendars, design and write posts, publish them, manage community responses and report on performance."
+    },
+    {
+      "q": "Can you help my business appear on Google Maps?",
+      "a": "Yes. We set up and optimise your Google Business Profile and local search presence so nearby customers can find you."
+    },
+    {
+      "q": "Do you handle billboards and brand activations?",
+      "a": "Yes. We design, fabricate and install billboards, wall and vehicle branding, and run roadshows, sampling and exhibitions."
+    }
+  ],
+  "order": 4
+}

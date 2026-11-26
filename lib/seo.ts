@@ -39,7 +39,7 @@ export function organizationSchema() {
     slogan: SITE.tagline,
     telephone: SITE.phones[0].replace(/\s/g, ""),
     email: SITE.emails[0],
-    taxID: SITE.tin,
+    ...(SITE.tin ? { taxID: SITE.tin } : {}),
     address: {
       "@type": "PostalAddress",
       streetAddress: SITE.address.street,

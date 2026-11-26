@@ -1,0 +1,112 @@
+{
+  "name": "IT Solutions & Managed Services",
+  "short": "Business systems, websites and e-commerce, mobile apps, cloud email, networks, CCTV, managed IT support and EFRIS-ready accounting.",
+  "icon": "it",
+  "image": "/images/server_rack.svg",
+  "seoTitle": "IT Solutions & Managed IT Support Kampala",
+  "metaDescription": "Business systems, websites with MTN MoMo and Airtel Money, apps, Microsoft 365, networks, CCTV, managed IT support and EFRIS integration in Kampala.",
+  "keywords": [
+    "IT solutions Uganda",
+    "managed IT support Kampala",
+    "website design Kampala",
+    "EFRIS integration",
+    "school management system Uganda",
+    "SACCO software Uganda",
+    "CCTV installation Kampala"
+  ],
+  "lead": "Dependable technology that runs the business, built for Ugandan realities: mobile money, EFRIS compliance, intermittent power and teams spread across regions.",
+  "intro": "We design, build, secure and support the systems our clients depend on every day, and we stay with them after go-live so that technology keeps working as the organisation grows. Every build starts with a short discovery of how your team actually works; we then design, test and launch in stages, train your staff, and provide support afterwards.",
+  "offerings": [
+    {
+      "title": "Custom business systems",
+      "text": "Purpose-built software for the way you work: school management, SACCO loan tracking, inventory, point-of-sale, HR and payroll. Designed around your processes, cloud or on site, with staff training.",
+      "image": "/images/app_phone.svg"
+    },
+    {
+      "title": "Websites & e-commerce",
+      "text": "Fast, mobile-friendly corporate websites and online shops with MTN MoMo and Airtel Money payments built in. We handle domain, hosting, content and search basics so customers can find, trust and pay you.",
+      "image": "/images/website_devices.svg"
+    },
+    {
+      "title": "Mobile applications",
+      "text": "Android-first apps for field sales, customer loyalty, service requests and data collection, working offline where connectivity is patchy and syncing automatically when it returns.",
+      "image": "/images/dashboard_mobile.svg"
+    },
+    {
+      "title": "Cloud & collaboration",
+      "text": "Microsoft 365 or Google Workspace with professional email on your own domain, shared drives, video meetings and automatic backups, migrated without disrupting daily work.",
+      "image": "/images/office_meeting.svg"
+    },
+    {
+      "title": "Networks & security systems",
+      "text": "Structured cabling, office LAN and Wi-Fi, CCTV, access control and solar-backed power for critical IT equipment, documented and labelled for easy future changes.",
+      "image": "/images/cctv.svg"
+    },
+    {
+      "title": "Managed IT support",
+      "text": "A monthly retainer covering helpdesk, preventive maintenance, licensing, patching and quarterly health checks: the benefits of an IT department at a predictable cost.",
+      "image": "/images/server_rack.svg"
+    },
+    {
+      "title": "Cybersecurity & data protection",
+      "text": "Security audits, access policies, staff awareness training and backup testing, helping you meet your obligations under Uganda's Data Protection and Privacy Act, 2019.",
+      "image": "/images/inspection.svg"
+    },
+    {
+      "title": "ERP, accounting & EFRIS",
+      "text": "QuickBooks, Sage or Odoo set up and integrated with URA's EFRIS e-invoicing, so invoices, stock and tax records stay consistent and audit-ready without double entry.",
+      "image": "/images/dashboard_dark.svg"
+    }
+  ],
+  "feature": {
+    "title": "Predictable IT support for one monthly fee",
+    "text": "Most small and medium enterprises cannot justify a full IT department. Our managed support retainer gives them one, sized to their team and budget. Each retainer begins with an audit of devices, licences, network and backups; management then receives a short quarterly report on system health, risks found and work completed.",
+    "bullets": [
+      "Helpdesk by phone, WhatsApp and email",
+      "Scheduled on-site visits and preventive maintenance",
+      "Software licensing, updates and security patching",
+      "Backups tested and verified every month",
+      "Quarterly IT health report for management"
+    ],
+    "sideTitle": "Support tiers",
+    "side": [
+      "Essential — teams of up to 10 users",
+      "Business — 10 to 50 users, with on-site visits",
+      "Enterprise — multi-branch, with service-level agreements"
+    ],
+    "image": "/images/office_meeting.svg"
+  },
+  "serve": [
+    "SMEs",
+    "Schools",
+    "SACCOs",
+    "Clinics",
+    "NGOs",
+    "Law firms",
+    "Government MDAs"
+  ],
+  "gains": [
+    "Reliable systems that scale with you",
+    "Predictable monthly IT costs",
+    "Compliance with URA and data protection rules"
+  ],
+  "faqs": [
+    {
+      "q": "Can you integrate our accounting system with URA EFRIS?",
+      "a": "Yes. We set up QuickBooks, Sage or Odoo and integrate it with EFRIS e-invoicing so that invoices, stock and tax records stay consistent without double entry."
+    },
+    {
+      "q": "Do your websites accept mobile money payments?",
+      "a": "Yes. Our e-commerce websites can accept MTN MoMo and Airtel Money payments, alongside card payments where required."
+    },
+    {
+      "q": "What does managed IT support include?",
+      "a": "A monthly retainer covering helpdesk by phone, WhatsApp and email, scheduled on-site maintenance, licensing and patching, monthly backup checks and a quarterly IT health report."
+    },
+    {
+      "q": "Do you work outside Kampala?",
+      "a": "Yes. We support organisations across Uganda and design systems for teams spread across several districts and branches."
+    }
+  ],
+  "order": 1
+}

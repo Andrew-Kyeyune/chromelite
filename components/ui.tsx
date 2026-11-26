@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
+import { resolveImage } from "@/lib/images";
 
 const ICONS: Record<string, string> = {
   it: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>',
@@ -39,8 +40,9 @@ export function Tick() {
 }
 
 export function Img({ name, alt, eager = false }: { name: string; alt: string; eager?: boolean }) {
-  // Illustrations are lightweight SVGs. Replace /images/<name>.svg with real photos (same filename, .jpg/.webp) when available.
-  return <img src={`/images/${name}.svg`} alt={alt} width={1600} height={1000} loading={eager ? "eager" : "lazy"} decoding="async" />;
+  // `name` can be a CMS path (/uploads/photo.jpg), an illustration path (/images/x.svg) or a bare illustration name.
+  // Illustrations are automatically replaced by a real photo dropped into public/photos/ with the same name.
+  return <img src={resolveImage(name)} alt={alt} width={1600} height={1000} loading={eager ? "eager" : "lazy"} decoding="async" />;
 }
 
 export function PageHero({ title, lead, crumbs, image, eyebrow }: { title: React.ReactNode; lead: string; crumbs: { href?: string; label: string }[]; image: string; eyebrow?: string }) {
