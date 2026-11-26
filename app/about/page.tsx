@@ -1,8 +1,8 @@
-import { PAGE_IMAGES } from "@/lib/data";
-import { VALUES, JOURNEY, COMPLIANCE } from "@/lib/data";
+import Link from "next/link";
+import { VALUES, JOURNEY, COMPLIANCE, DIRECTOR, TEAM, PAGE_IMAGES } from "@/lib/data";
 import { SITE } from "@/lib/site";
 import { pageMeta, breadcrumbSchema } from "@/lib/seo";
-import { Hex, Img, PageHero, CtaBand, JsonLd } from "@/components/ui";
+import { Hex, Img, PageHero, CtaBand, JsonLd, Testimonials } from "@/components/ui";
 
 export const metadata = pageMeta({
   title: "About Us: Ugandan Technology & Branding Firm",
@@ -46,7 +46,7 @@ export default function AboutPage() {
           <ol className="grid g4" style={{ listStyle: "none" }}>
             {JOURNEY.map((j, i) => (
               <li className="card" key={j.title}>
-                <div className="card-img"><Img name={["shop_after", "steel_stack", "bld_government", "dashboard"][i]} alt={j.title} /></div>
+                <div className="card-img"><Img name={j.image} alt={j.title} /></div>
                 <div className="card-body">
                   <span className="eyebrow" style={{ margin: 0, color: i === 3 ? "#A51E25" : "#8A8D93" }}>{j.stage}</span>
                   <h3>{j.title}</h3><p>{j.text}</p>
@@ -88,18 +88,19 @@ export default function AboutPage() {
 
       <section className="section" aria-labelledby="lead-h">
         <div className="container split">
-          <figure className="figure" style={{ aspectRatio: "4/5" }}><Img name={PAGE_IMAGES.aboutDirector} alt="Andrew Kyeyune, Director of Chromelite Technologies" /></figure>
+          <figure className="figure" style={{ aspectRatio: "4/5" }}><Img name={PAGE_IMAGES.aboutDirector} alt={`${DIRECTOR.name}, ${DIRECTOR.role} of Chromelite Technologies`} /></figure>
           <div>
             <p className="eyebrow">Leadership</p>
-            <h2 id="lead-h">Andrew Kyeyune, <span className="accent">Director</span></h2>
+            <h2 id="lead-h">{DIRECTOR.name}, <span className="accent">{DIRECTOR.role}</span></h2>
             <div className="justify muted" style={{ marginTop: 18, display: "grid", gap: 14 }}>
-              <p>Andrew brings over nine years of industry experience in digital, creative and technology roles, including Blu Flamingo Ltd and Neo Evolution Ltd, where he worked on projects for leading Ugandan brands in banking, beverages and telecommunications.</p>
-              <p>He holds a BSc in Applied Information Technology from ISBAT University and is completing an MSc in Information Technology. He is a Course Facilitator in the Faculty of Information and Communication Technology at ISBAT University, teaching software engineering, cloud computing, big data analytics and business intelligence, and is a member of the ICT Association of Uganda (ICTAU).</p>
-              <p>This combination of industry practice and academic depth shapes how Chromelite works: solutions grounded in sound engineering and data principles, yet practical, affordable and easy to use every day.</p>
+              {DIRECTOR.bio.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
             </div>
+            {TEAM.length > 1 && <p style={{ marginTop: 22 }}><Link className="card-link" href="/team/">Meet the whole team →</Link></p>}
           </div>
         </div>
       </section>
+
+      <Testimonials />
 
       <section className="section bg-mist" aria-labelledby="qc-h">
         <div className="container">

@@ -51,7 +51,7 @@ export function organizationSchema() {
     areaServed: [{ "@type": "Country", name: "Uganda" }, { "@type": "Country", name: "Burundi" }, { "@type": "Place", name: "East Africa" }],
     contactPoint: [
       { "@type": "ContactPoint", telephone: SITE.phones[0].replace(/\s/g, ""), contactType: "customer service", areaServed: "UG", availableLanguage: ["English"] },
-      { "@type": "ContactPoint", telephone: SITE.phones[1].replace(/\s/g, ""), contactType: "sales", areaServed: "UG", availableLanguage: ["English"] },
+      { "@type": "ContactPoint", telephone: (SITE.phones[1] ?? SITE.phones[0]).replace(/\s/g, ""), contactType: "sales", areaServed: "UG", availableLanguage: ["English"] },
     ],
     founder: { "@type": "Person", name: SITE.director, jobTitle: "Director" },
     knowsAbout: ["IT solutions", "Business intelligence", "Power BI", "Data analytics", "Graphic design", "Brand identity", "Digital marketing", "Signage", "Steel fabrication", "EFRIS integration"],

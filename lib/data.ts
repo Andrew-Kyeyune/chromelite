@@ -69,6 +69,7 @@ export const HOME_FAQS: Faq[] = home.faqs;
 export const VALUES = about.values;
 export const JOURNEY = about.journey;
 export const COMPLIANCE = about.compliance;
+export const DIRECTOR = about.director;
 
 function readPosts(): Post[] {
   const dir = path.join(CONTENT, "posts");

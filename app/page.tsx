@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { SERVICES, STATS, STEPS, WHY, INDUSTRIES, PROJECTS, HOME_FAQS } from "@/lib/data";
 import { SITE } from "@/lib/site";
-import { Hex, Icon, Img, Tick, CtaBand, JsonLd, Faqs } from "@/components/ui";
+import { Hex, Icon, Img, Tick, CtaBand, JsonLd, Faqs, Testimonials, LatestNews } from "@/components/ui";
 import { faqSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -183,6 +183,9 @@ export default function Home() {
           <div className="btn-row"><Link className="btn btn-dark" href="/projects/">View all projects</Link></div>
         </div>
       </section>
+
+      <Testimonials light />
+      <LatestNews mist />
 
       <section className="section" aria-labelledby="faq-h">
         <div className="container">

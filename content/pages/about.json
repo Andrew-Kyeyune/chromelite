@@ -25,22 +25,26 @@
     {
       "stage": "Foundation",
       "title": "Branding & signage",
-      "text": "Designing, fabricating and installing signage and brand assets for businesses and institutions."
+      "text": "Designing, fabricating and installing signage and brand assets for businesses and institutions.",
+      "image": "/images/shop_after.svg"
     },
     {
       "stage": "Scale",
       "title": "Structural steel supply",
-      "text": "Supplying structural steel to construction and energy projects, including a hydropower project in Burundi."
+      "text": "Supplying structural steel to construction and energy projects, including a hydropower project in Burundi.",
+      "image": "/images/steel_stack.svg"
     },
     {
       "stage": "Public sector",
       "title": "Government contracts",
-      "text": "Delivering rebranding works for government, including MAAIF, through PPDA procurement."
+      "text": "Delivering rebranding works for government, including MAAIF, through PPDA procurement.",
+      "image": "/images/bld_government.svg"
     },
     {
       "stage": "Today",
       "title": "Integrated partner",
-      "text": "Adding IT, data and BI, multimedia design and marketing to serve clients end to end."
+      "text": "Adding IT, data and BI, multimedia design and marketing to serve clients end to end.",
+      "image": "/images/dashboard.svg"
     }
   ],
   "compliance": [
@@ -68,5 +72,14 @@
       "title": "Health & safety",
       "text": "Trained crews, protective equipment and method statements on every site."
     }
-  ]
+  ],
+  "director": {
+    "name": "Andrew Kyeyune",
+    "role": "Director",
+    "bio": [
+      "Andrew brings over nine years of industry experience in digital, creative and technology roles, including Blu Flamingo Ltd and Neo Evolution Ltd, where he worked on projects for leading Ugandan brands in banking, beverages and telecommunications.",
+      "He holds a BSc in Applied Information Technology from ISBAT University and is completing an MSc in Information Technology. He is a Course Facilitator in the Faculty of Information and Communication Technology at ISBAT University, teaching software engineering, cloud computing, big data analytics and business intelligence, and is a member of the ICT Association of Uganda (ICTAU).",
+      "This combination of industry practice and academic depth shapes how Chromelite works: solutions grounded in sound engineering and data principles, yet practical, affordable and easy to use every day."
+    ]
+  }
 }

@@ -15,8 +15,8 @@ export const metadata = pageMeta({
 export default function ContactPage() {
   const items = [
     { icon: "pin", label: "Visit us", value: <>{SITE.address.street}<br />{SITE.address.poBox}, {SITE.address.locality}, {SITE.address.countryName}</> },
-    { icon: "phone", label: "Call or WhatsApp", value: <><a href={SITE.phoneHref[0]}>{SITE.phones[0]}</a><br /><a href={SITE.phoneHref[1]}>{SITE.phones[1]}</a> (WhatsApp)</> },
-    { icon: "mail", label: "Email", value: <><a href={`mailto:${SITE.emails[0]}`}>{SITE.emails[0]}</a><br /><a href={`mailto:${SITE.emails[1]}`}>{SITE.emails[1]}</a></> },
+    { icon: "phone", label: "Call or WhatsApp", value: <>{SITE.phones.map((ph, i) => <span key={ph}>{i > 0 && <br />}<a href={SITE.phoneHref[i]}>{ph}</a></span>)}<br /><a href={SITE.whatsapp} target="_blank" rel="noopener">Chat on WhatsApp</a></> },
+    { icon: "mail", label: "Email", value: <>{SITE.emails.map((em, i) => <span key={em}>{i > 0 && <br />}<a href={`mailto:${em}`}>{em}</a></span>)}</> },
     { icon: "web", label: "Online", value: <>{SITE.url.replace("https://", "")}<br />{SITE.social.handle}</> },
   ];
   return (
