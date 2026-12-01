@@ -2,21 +2,27 @@
   "name": "chromelite-website",
   "version": "1.0.0",
   "private": true,
-  "description": "Chromelite Technologies Limited — corporate website (Next.js, SEO-optimised, static export)",
+  "description": "Chromelite Technologies Limited \u2014 corporate website (Next.js, SEO-optimised, static export)",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "tinacms dev -c \"next dev\"",
+    "dev:site": "next dev",
+    "build": "node scripts/build.mjs",
+    "build:site": "next build",
     "start": "npx serve out"
   },
   "dependencies": {
     "@fontsource/montserrat": "^5.3.0",
+    "gray-matter": "^4.0.3",
+    "marked": "^18.3.0",
     "next": "15.5.29",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@tinacms/cli": "^4.0.5",
     "@types/node": "^22",
     "@types/react": "^19",
+    "tinacms": "^3.15.2",
     "typescript": "^5"
   }
 }

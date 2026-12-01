@@ -1,8 +1,9 @@
+import { PAGE_IMAGES } from "@/lib/data";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SERVICES, STATS, STEPS, WHY, INDUSTRIES, PROJECTS, HOME_FAQS } from "@/lib/data";
 import { SITE } from "@/lib/site";
-import { Hex, Icon, Img, Tick, CtaBand, JsonLd, Faqs } from "@/components/ui";
+import { Hex, Icon, Img, Tick, CtaBand, JsonLd, Faqs, Testimonials, LatestNews } from "@/components/ui";
 import { faqSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -27,7 +28,7 @@ export default function Home() {
       <JsonLd data={faqSchema(HOME_FAQS)} />
 
       <section className="hero">
-        <div className="hero-art"><Img name="city_dusk_r" alt="Illuminated Chromelite billboard over the Kampala skyline at dusk" eager /></div>
+        <div className="hero-art"><Img name={PAGE_IMAGES.homeHero} alt="Illuminated Chromelite billboard over the Kampala skyline at dusk" eager /></div>
         <div className="container">
           <div className="hero-content">
             <p className="eyebrow light">IT · Data &amp; BI · Design · Marketing · Signage</p>
@@ -100,8 +101,8 @@ export default function Home() {
             ))}
           </div>
           <div className="grid g2" style={{ marginTop: 40 }}>
-            <figure className="figure"><Img name="shop_before" alt="Shopfront before rebranding" /></figure>
-            <figure className="figure"><Img name="shop_after" alt="The same shopfront after a Chromelite rebrand with illuminated signage" /></figure>
+            <figure className="figure"><Img name={PAGE_IMAGES.homeBefore} alt="Shopfront before rebranding" /></figure>
+            <figure className="figure"><Img name={PAGE_IMAGES.homeAfter} alt="The same shopfront after a Chromelite rebrand with illuminated signage" /></figure>
           </div>
         </div>
       </section>
@@ -121,7 +122,7 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <figure className="figure" style={{ aspectRatio: "4/5" }}><Img name="workshop" alt="Chromelite fabrication workshop with welding in progress" /></figure>
+          <figure className="figure" style={{ aspectRatio: "4/5" }}><Img name={PAGE_IMAGES.homeWorkshop} alt="Chromelite fabrication workshop with welding in progress" /></figure>
         </div>
       </section>
 
@@ -182,6 +183,9 @@ export default function Home() {
           <div className="btn-row"><Link className="btn btn-dark" href="/projects/">View all projects</Link></div>
         </div>
       </section>
+
+      <Testimonials light />
+      <LatestNews mist />
 
       <section className="section" aria-labelledby="faq-h">
         <div className="container">

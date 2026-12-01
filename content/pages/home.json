@@ -1,0 +1,86 @@
+{
+  "stats": [
+    {
+      "value": "5",
+      "label": "integrated service lines under one contract"
+    },
+    {
+      "value": "9+",
+      "label": "years of leadership industry experience"
+    },
+    {
+      "value": "PPDA",
+      "label": "public procurement and tender experience"
+    },
+    {
+      "value": "2",
+      "label": "countries served: Uganda and Burundi"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Discover",
+      "text": "We listen, visit your site, review your systems, data and brand, and agree clear, measurable goals and a budget."
+    },
+    {
+      "title": "Design",
+      "text": "We propose the solution: system architecture, creative concepts, campaign plans and 3D previews for approval."
+    },
+    {
+      "title": "Build",
+      "text": "Development, content production and fabrication run in parallel, with updates at agreed milestones."
+    },
+    {
+      "title": "Launch",
+      "text": "Installation, go-live, staff training and campaign launch happen on schedule, with minimal disruption."
+    },
+    {
+      "title": "Measure",
+      "text": "Dashboards and review meetings track results, so we improve what works and fix what does not."
+    }
+  ],
+  "why": [
+    {
+      "title": "One partner, end to end",
+      "text": "Strategy, systems, creative, fabrication and analytics under one roof and one contract, with a single project manager."
+    },
+    {
+      "title": "Results you can measure",
+      "text": "Every system and campaign ships with reporting that shows the return on your investment."
+    },
+    {
+      "title": "Proven with demanding clients",
+      "text": "Government rebranding contracts, PPDA tenders and cross-border steel supply."
+    },
+    {
+      "title": "Deep, current expertise",
+      "text": "Leadership with nine-plus years of industry experience and university-level expertise in software, cloud, big data and BI."
+    },
+    {
+      "title": "Built for local realities",
+      "text": "Mobile money, EFRIS, intermittent power, patchy connectivity and teams across many districts."
+    },
+    {
+      "title": "In-house fabrication",
+      "text": "Our own workshop gives tighter quality control, faster turnaround and better prices on physical work."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does Chromelite Technologies do?",
+      "a": "Chromelite Technologies Limited is a Kampala-based company offering IT solutions, data analytics and business intelligence, multimedia and graphic design, marketing strategy and campaigns, and branding, signage and fabrication, all through one accountable team."
+    },
+    {
+      "q": "Where is Chromelite Technologies located?",
+      "a": "Our office is at Grand City Complex, Naalya, on the Naalya – Namugongo Road in Kampala, Uganda (P.O. Box 8764, Kampala)."
+    },
+    {
+      "q": "How do I get a quote?",
+      "a": "Call +256 392 888 258 or +256 772 591 881, WhatsApp +256 772 591 881, email tech@chromelitedigital.co.ug, or send a request through our contact page."
+    },
+    {
+      "q": "Do you work with government institutions?",
+      "a": "Yes. We have delivered government rebranding works and prepare bids under Uganda's PPDA procurement framework."
+    }
+  ]
+}

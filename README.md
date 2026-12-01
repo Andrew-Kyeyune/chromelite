@@ -1,5 +1,8 @@
 # Chromelite Technologies — Corporate Website
 
+> **Content editing:** the site now has a CMS. See **[CMS_GUIDE.md](CMS_GUIDE.md)** for the editor at `/admin`, and **[PHOTO_GUIDE.md](PHOTO_GUIDE.md)** for replacing the illustrations with real photos. All content lives in `content/`. `npm run dev` starts the site together with the local editor.
+
+
 A fast, SEO-optimised website for **Chromelite Technologies Limited**, built with **Next.js 15 (React 19)**.
 Content comes from the *Company Profile 2026/27* and the design follows the *Design & Brand Guidelines v1.0*
 (Montserrat, Chromelite Crimson #A51E25, Chromelite Black #111111, Slate Grey #4A4D55).

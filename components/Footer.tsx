@@ -18,20 +18,20 @@ export default function Footer() {
         </div>
         <div>
           <h2>Company</h2>
-          <ul>{NAV.slice(1).map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}</ul>
+          <ul>{[...NAV.slice(1, 2), { href: "/team/", label: "Our team" }, ...NAV.slice(2)].map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}</ul>
         </div>
         <div>
           <h2>Contact</h2>
           <address style={{ fontStyle: "normal", display: "grid", gap: 10 }}>
             <span>{SITE.address.street}, {SITE.address.poBox}, {SITE.address.locality}, {SITE.address.countryName}</span>
-            <span><a href={SITE.phoneHref[0]}>{SITE.phones[0]}</a> · <a href={SITE.phoneHref[1]}>{SITE.phones[1]}</a></span>
+            <span>{SITE.phones.map((ph, i) => <span key={ph}>{i > 0 && " · "}<a href={SITE.phoneHref[i]}>{ph}</a></span>)}</span>
             <span><a href={`mailto:${SITE.emails[0]}`}>{SITE.emails[0]}</a></span>
             <span>{SITE.social.handle}</span>
           </address>
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© {year} {SITE.name}. All rights reserved. TIN {SITE.tin}.</span>
+        <span>© {year} {SITE.name}. All rights reserved.</span>
         <span>Kampala, Uganda</span>
       </div>
     </footer>

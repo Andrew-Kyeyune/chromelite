@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
+import { resolveImage } from "@/lib/images";
+import { TESTIMONIALS, POSTS, formatDate, type Post } from "@/lib/data";
 
 const ICONS: Record<string, string> = {
   it: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>',
@@ -39,8 +41,9 @@ export function Tick() {
 }
 
 export function Img({ name, alt, eager = false }: { name: string; alt: string; eager?: boolean }) {
-  // Illustrations are lightweight SVGs. Replace /images/<name>.svg with real photos (same filename, .jpg/.webp) when available.
-  return <img src={`/images/${name}.svg`} alt={alt} width={1600} height={1000} loading={eager ? "eager" : "lazy"} decoding="async" />;
+  // `name` can be a CMS path (/uploads/photo.jpg), an illustration path (/images/x.svg) or a bare illustration name.
+  // Illustrations are automatically replaced by a real photo dropped into public/photos/ with the same name.
+  return <img src={resolveImage(name)} alt={alt} width={1600} height={1000} loading={eager ? "eager" : "lazy"} decoding="async" />;
 }
 
 export function PageHero({ title, lead, crumbs, image, eyebrow }: { title: React.ReactNode; lead: string; crumbs: { href?: string; label: string }[]; image: string; eyebrow?: string }) {
@@ -95,5 +98,60 @@ export function Faqs({ items }: { items: { q: string; a: string }[] }) {
         </details>
       ))}
     </div>
+  );
+}
+
+/** Client testimonials, managed in the CMS. Renders nothing until at least one is published. */
+export function Testimonials({ light = false }: { light?: boolean }) {
+  if (!TESTIMONIALS.length) return null;
+  return (
+    <section className={`section${light ? "" : " bg-mist"}`} aria-labelledby="testi-h">
+      <div className="container">
+        <p className="eyebrow">What clients say</p>
+        <h2 id="testi-h" style={{ marginBottom: 36 }}>Trusted by organisations <span className="accent">across Uganda.</span></h2>
+        <div className={`grid ${TESTIMONIALS.length === 1 ? "g1" : TESTIMONIALS.length === 2 ? "g2" : "g3"}`}>
+          {TESTIMONIALS.map((t) => (
+            <figure className="card testimonial" key={t.slug}>
+              <svg className="quote-mark" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V20C0 8 7 1 19 0v7c-6 1-9 5-9 11h9v18zm29 0V20C29 8 36 1 48 0v7c-6 1-9 5-9 11h9v18z" fill="currentColor" /></svg>
+              <blockquote>{t.quote}</blockquote>
+              <figcaption>
+                {t.logo && <img className="t-logo" src={resolveImage(t.logo)} alt={`${t.company} logo`} loading="lazy" />}
+                <span><strong>{t.name}</strong>{t.role || t.company ? <span className="muted">{[t.role, t.company].filter(Boolean).join(", ")}</span> : null}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function PostCard({ post }: { post: Post }) {
+  return (
+    <article className="card post-card">
+      <Link href={`/news/${post.slug}/`} className="card-img" tabIndex={-1} aria-hidden="true"><Img name={post.cover} alt="" /></Link>
+      <div className="card-body">
+        <p className="post-meta"><time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingMinutes} min read</p>
+        <h3><Link href={`/news/${post.slug}/`}>{post.title}</Link></h3>
+        <p>{post.excerpt}</p>
+        {post.tags.length > 0 && <p className="tags">{post.tags.map((t) => <span className="chip dark" key={t}>{t}</span>)}</p>}
+      </div>
+    </article>
+  );
+}
+
+/** Latest news strip for the home page; hidden when there are no posts. */
+export function LatestNews({ mist = false }: { mist?: boolean }) {
+  if (!POSTS.length) return null;
+  return (
+    <section className={`section${mist ? " bg-mist" : ""}`} aria-labelledby="news-h">
+      <div className="container">
+        <div className="section-head">
+          <div><p className="eyebrow">News &amp; insights</p><h2 id="news-h">Latest from <span className="accent">Chromelite.</span></h2></div>
+          <Link className="btn btn-ghost" href="/news/">All articles</Link>
+        </div>
+        <div className="grid g3">{POSTS.slice(0, 3).map((p) => <PostCard key={p.slug} post={p} />)}</div>
+      </div>
+    </section>
   );
 }

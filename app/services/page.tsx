@@ -1,3 +1,4 @@
+import { PAGE_IMAGES } from "@/lib/data";
 import Link from "next/link";
 import { SERVICES } from "@/lib/data";
 import { pageMeta, breadcrumbSchema } from "@/lib/seo";
@@ -15,7 +16,7 @@ export default function ServicesPage() {
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services/" }])} />
       <PageHero
-        image="abstract_hex"
+        image={PAGE_IMAGES.servicesHero}
         crumbs={[{ href: "/", label: "Home" }, { label: "Services" }]}
         eyebrow="What we do"
         title={<>Five service lines. <span className="accent">One accountable partner.</span></>}

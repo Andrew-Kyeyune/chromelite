@@ -1,0 +1,81 @@
+{
+  "values": [
+    {
+      "title": "Integrity",
+      "text": "We deliver what we promise, on time and within budget, and price and document our work transparently."
+    },
+    {
+      "title": "Excellence",
+      "text": "Every system, design, campaign and signboard is held to a professional, inspected standard."
+    },
+    {
+      "title": "Innovation",
+      "text": "We apply modern tools, from cloud platforms to 3D visualisation, to solve real local problems."
+    },
+    {
+      "title": "Client partnership",
+      "text": "We measure our success by our clients' results and stay involved long after delivery."
+    },
+    {
+      "title": "Accountability",
+      "text": "One team owns the whole engagement; responsibility always stays with Chromelite."
+    }
+  ],
+  "journey": [
+    {
+      "stage": "Foundation",
+      "title": "Branding & signage",
+      "text": "Designing, fabricating and installing signage and brand assets for businesses and institutions.",
+      "image": "/images/shop_after.svg"
+    },
+    {
+      "stage": "Scale",
+      "title": "Structural steel supply",
+      "text": "Supplying structural steel to construction and energy projects, including a hydropower project in Burundi.",
+      "image": "/images/steel_stack.svg"
+    },
+    {
+      "stage": "Public sector",
+      "title": "Government contracts",
+      "text": "Delivering rebranding works for government, including MAAIF, through PPDA procurement.",
+      "image": "/images/bld_government.svg"
+    },
+    {
+      "stage": "Today",
+      "title": "Integrated partner",
+      "text": "Adding IT, data and BI, multimedia design and marketing to serve clients end to end.",
+      "image": "/images/dashboard.svg"
+    }
+  ],
+  "compliance": [
+    {
+      "title": "Public procurement",
+      "text": "Bids and contracts delivered in line with the PPDA Act and Regulations."
+    },
+    {
+      "title": "Tax compliance",
+      "text": "Registered taxpayer (TIN 1014153682); systems and invoicing support URA's EFRIS."
+    },
+    {
+      "title": "Data protection",
+      "text": "Systems designed to respect the Data Protection and Privacy Act, 2019."
+    },
+    {
+      "title": "Product standards",
+      "text": "Packaging and labels prepared with UNBS requirements in mind."
+    },
+    {
+      "title": "Outdoor advertising",
+      "text": "Signage follows KCCA and district outdoor advertising rules."
+    },
+    {
+      "title": "Health & safety",
+      "text": "Trained crews, protective equipment and method statements on every site."
+    }
+  ],
+  "director": {
+    "name": "Andrew Kyeyune",
+    "role": "Director",
+    "bio": "Andrew brings over nine years of industry experience in digital, creative and technology roles, including Blu Flamingo Ltd and Neo Evolution Ltd, where he worked on projects for leading Ugandan brands in banking, beverages and telecommunications.\n\nHe holds a BSc in Applied Information Technology from ISBAT University and is completing an MSc in Information Technology. He is a Course Facilitator in the Faculty of Information and Communication Technology at ISBAT University, teaching software engineering, cloud computing, big data analytics and business intelligence, and is a member of the ICT Association of Uganda (ICTAU).\n\nThis combination of industry practice and academic depth shapes how Chromelite works: solutions grounded in sound engineering and data principles, yet practical, affordable and easy to use every day."
+  }
+}

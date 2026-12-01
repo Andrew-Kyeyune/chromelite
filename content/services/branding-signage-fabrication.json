@@ -1,0 +1,107 @@
+{
+  "name": "Branding, Signage & Fabrication",
+  "short": "Indoor, outdoor and digital signage, rebranding rollouts, vehicle branding, kiosks and structural steel supply.",
+  "icon": "sign",
+  "image": "/images/pylon_night.svg",
+  "seoTitle": "Signage, Branding & Steel Fabrication Kampala",
+  "metaDescription": "Illuminated signage, LED screens, rebranding rollouts, vehicle and wall branding, kiosks, pylons and structural steel supply from Kampala, Uganda.",
+  "keywords": [
+    "signage company Kampala",
+    "signage Uganda",
+    "illuminated signs Kampala",
+    "corporate rebranding Uganda",
+    "vehicle branding Kampala",
+    "structural steel supply Uganda",
+    "pylon signs Uganda"
+  ],
+  "lead": "Our founding strength. We design, fabricate and install the physical face of brands, and supply structural steel to construction and infrastructure projects.",
+  "intro": "From a single shop sign to branch-wide rebranding programmes, every job is backed by quality checks in our workshop, trained installation crews and complete documentation for audit and handover. Our experience with government contracts and cross-border supply means we understand specifications, inspections and paperwork as well as we understand steel.",
+  "offerings": [
+    {
+      "title": "Indoor & outdoor signage",
+      "text": "Fascia, pylon, illuminated, directional and wayfinding signs built from durable materials suited to Uganda's sun and rain, with energy-efficient LED lighting.",
+      "image": "/images/shop_after.svg"
+    },
+    {
+      "title": "Digital signage & LED",
+      "text": "LED screens, digital menu boards and queue display systems with simple content management for remote updates.",
+      "image": "/images/led_screen.svg"
+    },
+    {
+      "title": "Corporate rebranding rollouts",
+      "text": "New identities applied consistently across branches, vehicles and assets nationwide, with site surveys, schedules and photographic completion reports.",
+      "image": "/images/office_exterior.svg"
+    },
+    {
+      "title": "Vehicle & wall branding",
+      "text": "Fleet wraps, wall murals and trading-centre wall branding that turn vehicles and buildings into advertisements.",
+      "image": "/images/vehicle_wrap.svg"
+    },
+    {
+      "title": "Kiosks, stands & pylons",
+      "text": "Mobile money kiosks, exhibition stands and solar-lit signs, designed in 3D and fabricated in our workshop.",
+      "image": "/images/kiosk.svg"
+    },
+    {
+      "title": "Structural steel supply",
+      "text": "Universal beams, channels, angles, plates and fabricated sections for construction and energy projects, with invoices, packing lists and logistics handled.",
+      "image": "/images/steel_stack.svg"
+    },
+    {
+      "title": "Asset & branch mapping",
+      "text": "GIS records of every sign, billboard and branch with photographs and condition data in a dashboard.",
+      "image": "/images/map_pins.svg"
+    },
+    {
+      "title": "Project documentation",
+      "text": "Progress photography, drone footage and detailed completion reports for clients, auditors and funders.",
+      "image": "/images/drone_site.svg"
+    }
+  ],
+  "feature": {
+    "title": "From 3D render to finished installation",
+    "text": "After a site survey we produce a realistic 3D render for approval. The approved design is built in our workshop with quality checks on welding, finishing, wiring and colour, installed by trained crews on a scheduled date, then tested, photographed and handed over with a completion report and maintenance plan.",
+    "bullets": [
+      "Site survey and 3D render for approval",
+      "In-house fabrication with stage-by-stage quality checks",
+      "Safe, scheduled installation by trained crews",
+      "Completion report and maintenance plan",
+      "Compliance with KCCA and district outdoor advertising rules"
+    ],
+    "sideTitle": "Proven delivery",
+    "side": [
+      "Government rebranding works (MAAIF)",
+      "Structural steel for a hydropower project in Burundi",
+      "Bids under the PPDA framework"
+    ],
+    "image": "/images/workshop.svg"
+  },
+  "serve": [
+    "Ministries",
+    "Banks",
+    "Telecoms",
+    "Fuel stations",
+    "Hospitals",
+    "Contractors"
+  ],
+  "gains": [
+    "Durable, compliant installations",
+    "Branch-wide consistency at scale",
+    "Full documentation for audits and handover"
+  ],
+  "faqs": [
+    {
+      "q": "Do you fabricate signage in-house?",
+      "a": "Yes. Signs, kiosks, stands and pylons are built in our own workshop, giving tighter quality control and faster turnaround."
+    },
+    {
+      "q": "Can you handle a nationwide rebranding?",
+      "a": "Yes. We survey each site, schedule installations across branches, and provide photographic completion reports for every location."
+    },
+    {
+      "q": "Do you supply structural steel?",
+      "a": "Yes. We supply beams, channels, angles, plates and fabricated sections for construction and energy projects, including cross-border supply with full commercial documentation."
+    }
+  ],
+  "order": 5
+}

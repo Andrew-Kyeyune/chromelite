@@ -1,3 +1,4 @@
+import { PAGE_IMAGES } from "@/lib/data";
 import { INDUSTRIES } from "@/lib/data";
 import { pageMeta, breadcrumbSchema } from "@/lib/seo";
 import { Img, PageHero, CtaBand, JsonLd } from "@/components/ui";
@@ -14,7 +15,7 @@ export default function IndustriesPage() {
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Industries", path: "/industries/" }])} />
       <PageHero
-        image="bld_school"
+        image={PAGE_IMAGES.industriesHero}
         crumbs={[{ href: "/", label: "Home" }, { label: "Industries" }]}
         eyebrow="Industries we serve"
         title={<>Sector experience that <span className="accent">speaks your language.</span></>}
