@@ -1,108 +1,131 @@
-# Chromelite Website — Deployment Workflow
+# Chromelite website: going live on chromelite.co.ug (Contabo VPS)
 
-**Local computer → GitHub → Vercel (staging) → Live server (www.chromelitedigital.co.ug)**
+**Your Mac → GitHub → Vercel (staging) → Contabo VPS (live at https://www.chromelite.co.ug)**
 
 ```
- Your Mac (VS Code)          GitHub                         Vercel (STAGING)                  Live server (PRODUCTION)
- ─────────────────          ──────                         ────────────────                  ────────────────────────
- edit + npm run dev  ──push──▶ develop branch ──auto build──▶ https://chromelite.vercel.app
-                                   │                          (hidden from Google, "Staging" label)
-                                   │  review OK? open a Pull Request
-                                   ▼
-                              main branch ──GitHub Action──▶ waits for your approval ──FTPS──▶ public_html/
-                                                                                              https://www.chromelitedigital.co.ug
+ Your Mac (VS Code)        GitHub                          Vercel (STAGING)             Contabo VPS (PRODUCTION)
+ edit + npm run dev ─push─▶ develop ──auto build──────────▶ chromelite.vercel.app
+                              │  happy? Pull Request develop → main
+                              ▼
+                            main ──GitHub Action──▶ your approval ──SSH upload──▶ /var/www/chromelite
+                                                                                https://www.chromelite.co.ug
 ```
 
-- **`develop`** is the staging branch. Every push updates the Vercel staging site.
-- **`main`** is the production branch. Merging into `main` builds the site and, **after you approve it**, uploads it to the live server.
-- Nothing reaches the live site without passing through GitHub and staging first.
+The server runs **Nginx**, which serves the exported website files. A free **Let's Encrypt** certificate provides HTTPS and renews itself. Each deploy goes into a new release folder, and the site switches to it in one step, so visitors never see a half-uploaded site. The last five releases are kept for instant rollback.
+
+Later, the ERP will sit on the same server at `erp.chromelite.co.ug`.
 
 ---
 
-## Part 1: One-time setup
+## Step 1: Order the server
 
-### 1.1 Tools on your Mac
-1. **Node.js (LTS)**: https://nodejs.org
-2. **Visual Studio Code**: https://code.visualstudio.com
-3. **GitHub Desktop** (easiest way to push changes without commands): https://desktop.github.com, then sign in with your GitHub account.
-   *(Prefer Terminal? Git is already on macOS; run `xcode-select --install` if prompted.)*
+At **contabo.com**, order a **Cloud VPS 10** (4 vCPU, 8 GB RAM):
 
-### 1.2 Get the repository onto your computer
-1. In GitHub Desktop: **File › Clone Repository › Andrew-Kyeyune/chromelite**, and choose a folder such as `~/Sites/chromelite`.
-2. Copy all files from this updated package **into** that folder, replacing existing files. Do **not** delete the hidden `.git` folder.
-   The update adds `.github/workflows/`, `vercel.json`, `public/.htaccess`, `DEPLOYMENT.md` and staging/production settings.
-3. Delete the old `website-ready-to-upload` folder from the repository if it is there; it is no longer needed.
+- **Region:** European Union (closest to Uganda among Contabo's locations)
+- **Image:** Ubuntu 24.04
+- **Login:** set a strong root password
 
-### 1.3 Create the `develop` (staging) branch
-In GitHub Desktop:
-1. **Branch › New Branch** and name it `develop`, created from `main`.
-2. Write a summary such as *"Add staging and production pipeline"*, click **Commit to develop**, then **Publish branch**.
+Contabo emails you the server's **IP address**, usually within an hour. In the commands below, replace `SERVER_IP` with it.
 
-*(Terminal alternative: `git checkout -b develop && git add . && git commit -m "Add pipeline" && git push -u origin develop`)*
+## Step 2: Point the domain at the server
 
-### 1.4 Make Vercel follow `develop` (staging)
-1. Vercel › project **chromelite** › **Settings › Environments › Production › Branch Tracking** (older dashboards: **Settings › Git › Production Branch**).
-2. Change the branch from `main` to **`develop`** and save.
-3. Optional: add a friendly staging address under **Settings › Domains**, e.g. `staging.chromelitedigital.co.ug`. Vercel shows the DNS record to add.
+Log in where you manage **chromelite.co.ug** (your .co.ug registrar's DNS panel). Add or replace these records:
 
-Now `https://chromelite.vercel.app` always shows the latest `develop`. Other branches get their own temporary preview links.
-The staging site automatically sends `noindex` to search engines and shows a yellow **"Staging preview"** label, so it can never compete with the live site on Google.
+| Type | Name / Host | Value | TTL |
+|---|---|---|---|
+| A | `@` (or blank) | `SERVER_IP` | 3600 |
+| A | `www` | `SERVER_IP` | 3600 |
 
-### 1.5 The live (production) server
-Any standard **cPanel web hosting** plan works, from a Ugandan or international host. The site is plain HTML, so no PHP or database is needed.
-From your hosting provider you need:
-- **FTP host** (e.g. `ftp.chromelitedigital.co.ug` or the server hostname)
-- An **FTP username and password** (in cPanel › *FTP Accounts*, create one whose directory is your home folder)
-- The website folder, usually **`public_html/`**
+Remove any other `A` or `CNAME` records for `@` and `www`, for example an old parking page. Don't touch `MX` records, because those handle email.
 
-Then point the domain to the server:
-- At your domain registrar (for `.co.ug` domains, your registrar or the host managing the domain), set the **A records** for `chromelitedigital.co.ug` and `www` to the **server IP address** your host gives you, or simply use the host's nameservers.
-- In cPanel, run **SSL/TLS Status › AutoSSL** to issue the free HTTPS certificate.
-- The included `.htaccess` forces `https://www.` (one address for SEO), shows the custom 404 page, and enables compression and caching.
+DNS can take from a few minutes to several hours to update. To check, run this in Terminal on your Mac; it should print your server IP:
+```
+dig +short www.chromelite.co.ug
+```
 
-### 1.6 Give GitHub the server details (kept secret)
-GitHub › repository **chromelite** › **Settings › Environments › New environment** › name it **`production`**:
-1. Tick **Required reviewers**, add yourself, and save. Every live deployment then waits for your click.
-2. Under **Environment secrets** add:
+## Step 3: Create the deploy key (on your Mac)
 
-| Name | Value |
-| --- | --- |
-| `FTP_SERVER` | your FTP host, e.g. `ftp.chromelitedigital.co.ug` |
-| `FTP_USERNAME` | the FTP username |
-| `FTP_PASSWORD` | the FTP password |
+GitHub Actions uses this key to upload the site. Run this in Terminal (it asks no questions):
+```
+ssh-keygen -t ed25519 -f ~/.ssh/chromelite_deploy -C "github-actions-deploy" -N ""
+```
+This creates two files: `~/.ssh/chromelite_deploy` (private, for GitHub only) and `~/.ssh/chromelite_deploy.pub` (public, for the server).
 
-3. Optional, under **Environment variables**: `FTP_SERVER_DIR`. Leave it out to use `./public_html/`; set it only if your web folder is different. It must end with `/`.
+## Step 4: Set up the server (about 5 minutes)
 
-### 1.7 Protect the `main` branch (recommended)
-GitHub › **Settings › Branches › Add branch ruleset** (or *Add rule*) for `main`:
-- **Require a pull request before merging**
-- **Require status checks to pass**, and select **Build check**
+From your project folder on the Mac, upload the setup files and the public key:
+```
+scp server/setup-server.sh server/nginx-chromelite.conf root@SERVER_IP:/root/
+scp ~/.ssh/chromelite_deploy.pub root@SERVER_IP:/root/deploy_key.pub
+```
+(The first connection asks *"Are you sure you want to continue connecting?"*: type `yes`, then enter the root password from Contabo.)
 
-This guarantees that nothing reaches `main`, and therefore the live server, without going through a reviewed pull request that builds successfully.
+Then log in and run the setup:
+```
+ssh root@SERVER_IP
+bash /root/setup-server.sh
+```
+
+The script:
+- updates Ubuntu and turns on automatic security updates
+- installs Nginx and Certbot
+- creates a `deploy` user that can only upload the website
+- sets up the firewall (SSH, HTTP and HTTPS only) and fail2ban, which blocks password-guessing attempts
+
+When it finishes, open `http://SERVER_IP` in your browser. You should see a "Chromelite Technologies, our new website is on its way" page.
+
+## Step 5: Turn on HTTPS
+
+Once `dig +short www.chromelite.co.ug` shows your server IP (Step 2), run this on the server, still logged in as root:
+```
+certbot --nginx -d chromelite.co.ug -d www.chromelite.co.ug --redirect --agree-tos -m tech@chromelitedigital.co.ug --no-eff-email
+```
+Now `https://www.chromelite.co.ug` shows the placeholder with a padlock. `chromelite.co.ug` and all `http://` addresses redirect to it. Type `exit` to leave the server.
+
+## Step 6: Give GitHub the keys
+
+On GitHub, open **Andrew-Kyeyune/chromelite › Settings › Environments › production**. Create the environment if it doesn't exist, and tick **Required reviewers** with yourself as reviewer. Under **Environment secrets**, add:
+
+| Secret | Value | How to get it (on your Mac) |
+|---|---|---|
+| `SSH_HOST` | your server IP | from Contabo's email |
+| `SSH_USER` | `deploy` | type it as shown |
+| `SSH_PRIVATE_KEY` | the whole private key, including the BEGIN and END lines | `cat ~/.ssh/chromelite_deploy`, then copy everything |
+| `SSH_KNOWN_HOSTS` | the server's fingerprint | `ssh-keyscan -H SERVER_IP 2>/dev/null` and copy all lines |
+
+If you created `FTP_SERVER`, `FTP_USERNAME` or `FTP_PASSWORD` earlier, delete them; they're no longer used.
+
+## Step 7: Publish the website
+
+1. Commit the updated files (this guide, `server/`, and the new `.github/workflows/deploy-production.yml`) to `develop` and push. Check that staging still looks right.
+2. On GitHub, open a **Pull request: base `main` ← compare `develop`**, wait for the green Build check, then click **Merge pull request** (choose *Create a merge commit*).
+3. Go to **Actions › Deploy to production**, click **Review deployments › Approve and deploy**.
+4. After 2–3 minutes, visit **https://www.chromelite.co.ug**. 🎉
+
+From now on, every merged pull request into `main` updates the live site, after your approval.
 
 ---
 
-## Part 2: Everyday workflow
+## After going live
 
-1. **Edit on your Mac.** In GitHub Desktop make sure the current branch is **`develop`**. Open the folder in VS Code, run `npm install` once, then `npm run dev`, and preview at http://localhost:3000.
-2. **Push to staging.** In GitHub Desktop, write a summary, click **Commit to develop**, then **Push origin**. About a minute later the changes appear on **https://chromelite.vercel.app**. Check them on your laptop and phone.
-3. **Promote to production.** In GitHub Desktop click **Branch › Create Pull Request**. On GitHub, create the pull request from `develop` into `main`, wait for the green **Build check**, then click **Merge pull request**.
-4. **Approve the live deployment.** GitHub › **Actions › Deploy to production** shows *"Waiting for review"*. Click **Review deployments › production › Approve and deploy**. The site is built and uploaded to `public_html/` in one to three minutes.
-5. **Check** https://www.chromelitedigital.co.ug.
+- **Google:** add `https://www.chromelite.co.ug` in Google Search Console and submit `https://www.chromelite.co.ug/sitemap.xml`. Also update the website link on your Google Business Profile and social media pages.
+- **Old domain:** if `chromelitedigital.co.ug` has ever shown a website, point it at the same server and redirect it to the new address so Google and old links follow. Ask me for the two extra Nginx lines.
+- **Email is separate:** `tech@chromelitedigital.co.ug` keeps working as before. Changing the domain's `A` records doesn't affect email (`MX` records).
 
-**Rolling back:** on GitHub open the merged pull request and click **Revert**, then merge the revert pull request and approve. The previous version is redeployed.
+## Rolling back a bad release
 
-**Manual redeploy:** GitHub › **Actions › Deploy to production › Run workflow** (branch `main`).
+On the server (`ssh root@SERVER_IP`):
+```
+ls /var/www/chromelite/releases                 # releases are named by date and time
+ln -sfn /var/www/chromelite/releases/<OLDER-RELEASE> /var/www/chromelite/current
+```
+The change is instant; no restart is needed. Then fix the problem on `develop` and deploy again as usual.
 
----
+## Useful server commands
 
-## Troubleshooting
-
-| Problem | Fix |
-| --- | --- |
-| Action fails at "Upload to the live server" with a login error | Re-check the three secrets. Some hosts use `ftp.yourdomain` while others need the server hostname shown in cPanel. |
-| Error about TLS/FTPS | Your host may not support FTPS: change `protocol: ftps` to `protocol: ftp` in `.github/workflows/deploy-production.yml`. |
-| Files upload to the wrong folder | Set the `FTP_SERVER_DIR` environment variable (e.g. `./` or `./public_html/`), ending with `/`. |
-| Live site shows old content | Hard-refresh the browser (Cmd+Shift+R). HTML is never cached by the server rules. |
-| Using a VPS with SSH instead of cPanel | Replace the upload step with `SamKirkland/web-deploy@v1` (rsync over SSH) and store an SSH key as a secret; see that action's README. |
-| Staging appearing in Google | It should not: the staging site sends `noindex` and blocks crawlers. If an old link was indexed, remove it in Google Search Console › *Removals*. |
+```
+systemctl status nginx          # is the web server running?
+nginx -t && systemctl reload nginx   # test and apply Nginx config changes
+certbot certificates            # see certificate expiry (renewal is automatic)
+tail -f /var/log/nginx/error.log     # watch for errors
+```

@@ -1,4 +1,4 @@
-import { PROJECTS } from "@/lib/data";
+import { PROJECTS, PAGE_IMAGES } from "@/lib/data";
 import { pageMeta, breadcrumbSchema } from "@/lib/seo";
 import { Img, Tick, PageHero, CtaBand, JsonLd } from "@/components/ui";
 
@@ -9,24 +9,14 @@ export const metadata = pageMeta({
   keywords: ["signage projects Uganda", "government rebranding Uganda", "structural steel supply Burundi", "Chromelite projects"],
 });
 
-const GALLERY = [
-  { img: "pylon_night", cap: "Illuminated pylon sign", big: true },
-  { img: "shop_after", cap: "Branch fascia signage" },
-  { img: "vehicle_wrap", cap: "Fleet branding" },
-  { img: "billboard", cap: "Outdoor billboard" },
-  { img: "led_screen", cap: "LED digital signage" },
-  { img: "kiosk", cap: "Branded kiosk" },
-  { img: "website_devices", cap: "Website & e-commerce" },
-  { img: "dashboard", cap: "Power BI dashboard" },
-  { img: "brand_board", cap: "Brand identity" },
-];
+const GALLERY = PAGE_IMAGES.gallery.map((g) => ({ img: g.image, cap: g.caption, big: g.large }));
 
 export default function ProjectsPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Projects", path: "/projects/" }])} />
       <PageHero
-        image="drone_site"
+        image={PAGE_IMAGES.projectsHero}
         crumbs={[{ href: "/", label: "Home" }, { label: "Projects" }]}
         eyebrow="Selected projects"
         title={<>Proven with <span className="accent">demanding clients.</span></>}

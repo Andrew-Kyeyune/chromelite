@@ -1,0 +1,63 @@
+{
+  "homeHero": "/images/city_dusk_r.svg",
+  "homeBefore": "/images/shop_before.svg",
+  "homeAfter": "/images/shop_after.svg",
+  "homeWorkshop": "/images/workshop.svg",
+  "aboutHero": "/images/office_exterior.svg",
+  "aboutWorkshop": "/images/workshop.svg",
+  "aboutDirector": "/images/portrait.svg",
+  "servicesHero": "/images/abstract_hex.svg",
+  "industriesHero": "/images/bld_school.svg",
+  "projectsHero": "/images/drone_site.svg",
+  "newsHero": "/images/social_phone.svg",
+  "teamHero": "/images/team_group.svg",
+  "contactHero": "/images/map_pins.svg",
+  "contactMap": "/images/map_pins.svg",
+  "gallery": [
+    {
+      "image": "/images/pylon_night.svg",
+      "caption": "Illuminated pylon sign",
+      "large": true
+    },
+    {
+      "image": "/images/shop_after.svg",
+      "caption": "Branch fascia signage",
+      "large": false
+    },
+    {
+      "image": "/images/vehicle_wrap.svg",
+      "caption": "Fleet branding",
+      "large": false
+    },
+    {
+      "image": "/images/billboard.svg",
+      "caption": "Outdoor billboard",
+      "large": false
+    },
+    {
+      "image": "/images/led_screen.svg",
+      "caption": "LED digital signage",
+      "large": false
+    },
+    {
+      "image": "/images/kiosk.svg",
+      "caption": "Branded kiosk",
+      "large": false
+    },
+    {
+      "image": "/images/website_devices.svg",
+      "caption": "Website & e-commerce",
+      "large": false
+    },
+    {
+      "image": "/images/dashboard.svg",
+      "caption": "Power BI dashboard",
+      "large": false
+    },
+    {
+      "image": "/images/brand_board.svg",
+      "caption": "Brand identity",
+      "large": false
+    }
+  ]
+}

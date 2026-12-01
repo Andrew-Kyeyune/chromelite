@@ -1,7 +1,9 @@
+import { PAGE_IMAGES } from "@/lib/data";
 import { SITE } from "@/lib/site";
 import { pageMeta, breadcrumbSchema } from "@/lib/seo";
 import { Hex, Icon, Img, PageHero, JsonLd } from "@/components/ui";
 import ContactForm from "@/components/ContactForm";
+import { SERVICES } from "@/lib/data";
 
 export const metadata = pageMeta({
   title: "Contact Us: Naalya, Kampala",
@@ -13,8 +15,8 @@ export const metadata = pageMeta({
 export default function ContactPage() {
   const items = [
     { icon: "pin", label: "Visit us", value: <>{SITE.address.street}<br />{SITE.address.poBox}, {SITE.address.locality}, {SITE.address.countryName}</> },
-    { icon: "phone", label: "Call or WhatsApp", value: <><a href={SITE.phoneHref[0]}>{SITE.phones[0]}</a><br /><a href={SITE.phoneHref[1]}>{SITE.phones[1]}</a> (WhatsApp)</> },
-    { icon: "mail", label: "Email", value: <><a href={`mailto:${SITE.emails[0]}`}>{SITE.emails[0]}</a><br /><a href={`mailto:${SITE.emails[1]}`}>{SITE.emails[1]}</a></> },
+    { icon: "phone", label: "Call or WhatsApp", value: <>{SITE.phones.map((ph, i) => <span key={ph}>{i > 0 && <br />}<a href={SITE.phoneHref[i]}>{ph}</a></span>)}<br /><a href={SITE.whatsapp} target="_blank" rel="noopener">Chat on WhatsApp</a></> },
+    { icon: "mail", label: "Email", value: <>{SITE.emails.map((em, i) => <span key={em}>{i > 0 && <br />}<a href={`mailto:${em}`}>{em}</a></span>)}</> },
     { icon: "web", label: "Online", value: <>{SITE.url.replace("https://", "")}<br />{SITE.social.handle}</> },
   ];
   return (
@@ -22,7 +24,7 @@ export default function ContactPage() {
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact/" }])} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "ContactPage", url: `${SITE.url}/contact/`, name: "Contact Chromelite Technologies", about: { "@id": `${SITE.url}/#organization` } }} />
       <PageHero
-        image="map_pins"
+        image={PAGE_IMAGES.contactHero}
         crumbs={[{ href: "/", label: "Home" }, { label: "Contact" }]}
         eyebrow="Contact us"
         title={<>Let&apos;s build what&apos;s next, <span className="accent">together.</span></>}
@@ -41,10 +43,10 @@ export default function ContactPage() {
                 </li>
               ))}
             </ul>
-            <div className="map-card" style={{ marginTop: 28 }}><Img name="map_pins" alt="Map illustration: Chromelite at Grand City Complex, Naalya, Kampala" /></div>
-            <p className="muted" style={{ fontSize: 14, marginTop: 10 }}>TIN {SITE.tin}</p>
+            <div className="map-card" style={{ marginTop: 28 }}><Img name={PAGE_IMAGES.contactMap} alt="Map illustration: Chromelite at Grand City Complex, Naalya, Kampala" /></div>
+            {SITE.tin && <p className="muted" style={{ fontSize: 14, marginTop: 10 }}>TIN {SITE.tin}</p>}
           </div>
-          <ContactForm />
+          <ContactForm services={SERVICES.map((s) => s.name)} />
         </div>
       </section>
     </>

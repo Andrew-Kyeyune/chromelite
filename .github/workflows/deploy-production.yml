@@ -1,0 +1,81 @@
+# Deploys the LIVE website (https://www.chromelite.co.ug) to the Contabo VPS.
+# Runs when changes are merged into `main` (or manually from the Actions tab),
+# waits for approval in the "production" environment, builds the site, then
+# uploads it over SSH into a new release folder and switches the site to it.
+# Every release is kept for a while, so a bad deploy can be rolled back instantly.
+name: Deploy to production
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://www.chromelite.co.ug
+    timeout-minutes: 20
+    env:
+      SITE_ROOT: /var/www/chromelite
+      KEEP_RELEASES: 5
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build the production website
+        run: |
+          npm ci
+          npm run build
+        env:
+          NEXT_PUBLIC_SITE_ENV: production
+
+      - name: Set up the SSH key
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Upload and switch to the new release
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+        run: |
+          RELEASE="$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
+          SSH="ssh -i ~/.ssh/deploy_key -p $SSH_PORT -o BatchMode=yes"
+          echo "Deploying release $RELEASE"
+
+          # Upload, re-using unchanged files from the current release to save time
+          rsync -az --delete -e "$SSH" \
+            --link-dest="$SITE_ROOT/current/" \
+            out/ "$SSH_USER@$SSH_HOST:$SITE_ROOT/releases/$RELEASE/"
+
+          # Switch the live site in one step, then keep only the newest releases
+          $SSH "$SSH_USER@$SSH_HOST" bash -s -- "$SITE_ROOT" "$RELEASE" "$KEEP_RELEASES" <<'REMOTE'
+          set -e
+          ROOT="$1"; REL="$2"; KEEP="$3"
+          ln -sfn "$ROOT/releases/$REL" "$ROOT/current.tmp"
+          mv -Tf "$ROOT/current.tmp" "$ROOT/current"
+          cd "$ROOT/releases"
+          ls -1 | grep -v -e '^initial$' -e "^$REL\$" | sort -r | tail -n +"$KEEP" | xargs -r rm -rf
+          echo "Live release: $REL"
+          REMOTE
+
+      - name: Check the live site responds
+        run: |
+          sleep 3
+          curl -fsS -o /dev/null -w "Home page: HTTP %{http_code}\n" https://www.chromelite.co.ug/ || \
+            echo "::warning::The site did not answer over HTTPS. Check DNS and the SSL certificate."

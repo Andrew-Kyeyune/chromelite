@@ -1,0 +1,108 @@
+{
+  "name": "Multimedia & Graphic Design",
+  "short": "Brand identity, corporate print, video production, motion graphics, photography, UI/UX, packaging and 3D visualisation.",
+  "icon": "design",
+  "image": "/images/design_studio.svg",
+  "seoTitle": "Graphic Design, Branding & Video in Kampala",
+  "metaDescription": "Logo and brand identity design, company profiles, video production, motion graphics, photography, UI/UX, packaging and 3D signage renders in Kampala.",
+  "keywords": [
+    "graphic design Kampala",
+    "logo design Uganda",
+    "brand identity Uganda",
+    "video production Kampala",
+    "company profile design",
+    "packaging design Uganda",
+    "3D signage design"
+  ],
+  "lead": "Every signboard, billboard and screen begins as a design. Our studio creates identities and content that look world-class across print, video, web and physical spaces.",
+  "intro": "Because the same team also builds the signage and runs the campaigns, every design is created with real production in mind: colours that print true, layouts that work on a billboard, and files ready for fabrication. We provide clear brand guidelines and organised master files so everything stays consistent.",
+  "offerings": [
+    {
+      "title": "Brand identity",
+      "text": "Logos, colour palettes, typography and complete brand guideline manuals, researched so your identity is distinctive, practical and easy to apply consistently.",
+      "image": "/images/brand_board.svg"
+    },
+    {
+      "title": "Corporate print",
+      "text": "Company profiles, brochures, annual reports, calendars, diaries and stationery, designed and print-managed with colour checks before every run.",
+      "image": "/images/print_flatlay.svg"
+    },
+    {
+      "title": "Video production",
+      "text": "Corporate documentaries, TV adverts, event coverage, testimonials and training videos, from script and filming to editing and subtitles.",
+      "image": "/images/video_shoot.svg"
+    },
+    {
+      "title": "Motion graphics",
+      "text": "Animated explainers, logo animations and short social reels that explain complex services simply and capture attention.",
+      "image": "/images/motion.svg"
+    },
+    {
+      "title": "Photography",
+      "text": "Product, corporate portrait, real estate and event photography, retouched and organised into easy-to-use image libraries.",
+      "image": "/images/photo_studio.svg"
+    },
+    {
+      "title": "UI / UX design",
+      "text": "Interfaces and clickable prototypes for websites and apps, tested with real users before development.",
+      "image": "/images/uiux.svg"
+    },
+    {
+      "title": "Packaging & labels",
+      "text": "Labels and packaging that stand out on the shelf, prepared with UNBS requirements in mind for local manufacturers.",
+      "image": "/images/packaging.svg"
+    },
+    {
+      "title": "3D visualisation",
+      "text": "Realistic renders of signage, kiosks, exhibition stands and shopfronts so clients approve exactly what will be built.",
+      "image": "/images/render3d.svg"
+    }
+  ],
+  "feature": {
+    "title": "Design that is ready for production",
+    "text": "From a product label to a 3D render of a new branch, our studio connects creative ideas to what can actually be printed, coded or fabricated. Showing clients a realistic render before fabrication shortens approvals and removes costly rework.",
+    "bullets": [
+      "Research-led brand identities",
+      "Print-managed collateral with colour proofs",
+      "Video and motion content for every channel",
+      "3D renders approved before fabrication",
+      "Brand guidelines and organised master files"
+    ],
+    "sideTitle": "Typical deliverables",
+    "side": [
+      "Logo suite and brand guidelines",
+      "Company profile and brochure",
+      "Corporate video and social reels"
+    ],
+    "image": "/images/brand_board.svg"
+  },
+  "serve": [
+    "Start-ups",
+    "Corporates",
+    "Manufacturers",
+    "Hotels",
+    "Universities",
+    "Churches",
+    "Agencies"
+  ],
+  "gains": [
+    "A consistent, memorable brand everywhere",
+    "Faster approvals with 3D previews",
+    "Content ready for every channel"
+  ],
+  "faqs": [
+    {
+      "q": "Do you design brand guidelines?",
+      "a": "Yes. Every identity project can include a full brand guideline manual covering logo use, colours, typography, imagery, stationery and applications."
+    },
+    {
+      "q": "Can you print what you design?",
+      "a": "Yes. We print-manage brochures, company profiles, stationery and large-format work, with colour checks before every run, and fabricate signage in our own workshop."
+    },
+    {
+      "q": "Do you produce corporate videos?",
+      "a": "Yes: corporate documentaries, adverts, event coverage, testimonials and training videos, from scripting and filming through to editing."
+    }
+  ],
+  "order": 3
+}

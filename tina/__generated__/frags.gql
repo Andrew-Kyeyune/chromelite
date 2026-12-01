@@ -1,0 +1,195 @@
+fragment SettingsParts on Settings {
+  __typename
+  name
+  shortName
+  url
+  tagline
+  slogan
+  description
+  metaDescription
+  locale
+  address {
+    __typename
+    street
+    area
+    locality
+    poBox
+    countryName
+    country
+  }
+  phones
+  whatsapp
+  emails
+  social {
+    __typename
+    handle
+  }
+  sameAs
+  director
+  tin
+}
+
+fragment PageImagesParts on PageImages {
+  __typename
+  homeHero
+  homeBefore
+  homeAfter
+  homeWorkshop
+  aboutHero
+  aboutWorkshop
+  aboutDirector
+  servicesHero
+  industriesHero
+  projectsHero
+  newsHero
+  teamHero
+  contactHero
+  contactMap
+  gallery {
+    __typename
+    image
+    caption
+    large
+  }
+}
+
+fragment HomeParts on Home {
+  __typename
+  stats {
+    __typename
+    value
+    label
+  }
+  steps {
+    __typename
+    title
+    text
+  }
+  why {
+    __typename
+    title
+    text
+  }
+  faqs {
+    __typename
+    q
+    a
+  }
+}
+
+fragment AboutParts on About {
+  __typename
+  values {
+    __typename
+    title
+    text
+  }
+  journey {
+    __typename
+    stage
+    title
+    text
+    image
+  }
+  compliance {
+    __typename
+    title
+    text
+  }
+  director {
+    __typename
+    name
+    role
+    bio
+  }
+}
+
+fragment ServicesParts on Services {
+  __typename
+  name
+  order
+  icon
+  image
+  short
+  seoTitle
+  metaDescription
+  keywords
+  lead
+  intro
+  offerings {
+    __typename
+    title
+    text
+    image
+  }
+  feature {
+    __typename
+    title
+    text
+    bullets
+    sideTitle
+    side
+    image
+  }
+  serve
+  gains
+  faqs {
+    __typename
+    q
+    a
+  }
+}
+
+fragment ProjectsParts on Projects {
+  __typename
+  title
+  order
+  client
+  scope
+  text
+  results
+  image
+}
+
+fragment IndustriesParts on Industries {
+  __typename
+  title
+  order
+  challenge
+  text
+  image
+}
+
+fragment PostsParts on Posts {
+  __typename
+  title
+  date
+  excerpt
+  cover
+  tags
+  author
+  published
+  body
+}
+
+fragment TeamParts on Team {
+  __typename
+  name
+  role
+  order
+  photo
+  bio
+  linkedin
+  email
+}
+
+fragment TestimonialsParts on Testimonials {
+  __typename
+  name
+  published
+  quote
+  role
+  company
+  logo
+  order
+}
