@@ -1,6 +1,7 @@
 // TinaCMS configuration: defines what can be edited at /admin and which files each form writes to.
 // Content lives in content/ (JSON + Markdown). Uploaded photos are committed to public/uploads/.
 import { defineConfig, type TinaField } from "tinacms";
+import { dashboardScreen, applyBranding } from "./dashboard";
 
 // Edits are committed to this branch. On Vercel it follows the branch being deployed (develop = staging).
 const branch =
@@ -50,6 +51,11 @@ export default defineConfig({
   clientId: process.env.NEXT_PUBLIC_TINA_CLIENT_ID || "",
   token: process.env.TINA_TOKEN || "",
   build: { outputFolder: "admin", publicFolder: "public" },
+    cmsCallback: (cms) => {
+    cms.plugins.add(dashboardScreen);
+    applyBranding(cms);
+    return cms;
+  },
   media: { tina: { mediaRoot: "uploads", publicFolder: "public" } },
   schema: {
     collections: [

@@ -1,6 +1,6 @@
 {
   "name": "Chromelite Technologies Limited",
-  "shortName": "Chromelite Technologies",
+  "shortName": "Chromelite Technologies ",
   "url": "https://www.chromelitedigital.co.ug",
   "tagline": "Technology. Insight. Identity. Impact.",
   "slogan": "One partner, from systems to storefront.",
@@ -9,11 +9,11 @@
   "locale": "en_UG",
   "address": {
     "street": "Grand City Complex, Naalya – Namugongo Road",
-    "locality": "Kampala",
     "area": "Naalya",
+    "locality": "Kampala",
     "poBox": "P.O. Box 8764",
-    "country": "UG",
-    "countryName": "Uganda"
+    "countryName": "Uganda",
+    "country": "UG"
   },
   "phones": [
     "+256 392 888 258",
@@ -27,7 +27,7 @@
   "social": {
     "handle": "@chromelitetechnologies"
   },
-  "director": "Andrew Kyeyune",
   "sameAs": [],
+  "director": "Andrew Kyeyune",
   "tin": "1014153682"
 }

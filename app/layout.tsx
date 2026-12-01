@@ -49,8 +49,8 @@ export const viewport: Viewport = { themeColor: "#A51E25", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-UG">
-      <body>
+    <html lang="en-UG" suppressHydrationWarning>
+  <body suppressHydrationWarning>
         <a href="#main" className="skip">Skip to main content</a>
         {IS_STAGING && <div className="staging-ribbon" role="note">Staging preview — not the live website</div>}
         <JsonLd data={organizationSchema()} />
