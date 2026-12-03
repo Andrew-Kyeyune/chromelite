@@ -12,15 +12,9 @@ import { JsonLd } from "@/components/ui";
 import { SITE, IS_STAGING } from "@/lib/site";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 import { GoogleTagManager } from "@next/third-parties/google";
-
 // Google Tag Manager: only on the live site (not staging, not local development).
 const GTM_ID = "GTM-N39BT6BT";
 const TRACK = !IS_STAGING && process.env.NODE_ENV === "production";
-
-//import { GoogleAnalytics } from "@next/third-parties/google";
-// Google Analytics 4: only on the live site (not staging, not local development).
-//const GA_ID = "G-1E2MYYJ7RR";
-//const TRACK = !IS_STAGING && process.env.NODE_ENV === "production";
 
 
 export const metadata: Metadata = {
