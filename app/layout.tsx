@@ -55,6 +55,7 @@ export const viewport: Viewport = { themeColor: "#A51E25", width: "device-width"
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-UG" suppressHydrationWarning>
+         {TRACK && <GoogleTagManager gtmId={GTM_ID} />}
   <body suppressHydrationWarning>
     {TRACK && <GoogleTagManager gtmId={GTM_ID} />}
         <a href="#main" className="skip">Skip to main content</a>
