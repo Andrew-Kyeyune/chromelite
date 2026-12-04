@@ -16,7 +16,6 @@ import { GoogleTagManager } from "@next/third-parties/google";
 const GTM_ID = "GTM-N39BT6BT";
 const TRACK = !IS_STAGING && process.env.NODE_ENV === "production";
 
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
@@ -57,7 +56,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-UG" suppressHydrationWarning>
          {TRACK && <GoogleTagManager gtmId={GTM_ID} />}
   <body suppressHydrationWarning>
-    {TRACK && <GoogleTagManager gtmId={GTM_ID} />}
         <a href="#main" className="skip">Skip to main content</a>
         {IS_STAGING && <div className="staging-ribbon" role="note">Staging preview — not the live website</div>}
         <JsonLd data={organizationSchema()} />
